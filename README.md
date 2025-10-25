@@ -7,7 +7,8 @@
 ![Forks](https://img.shields.io/github/forks/Hupyth/discord-bot-js?style=social)
 ![Last Commit](https://img.shields.io/github/last-commit/Hupyth/discord-bot-js)
 ![Issues](https://img.shields.io/github/issues/Hupyth/discord-bot-js)
-![CI](https://github.com/Hupyth/discord-bot-js/actions/workflows/ci.yml/badge.svg)
+
+![CI](https://img.shields.io/github/ci/Hupyth/discord-bot-js?style=social) # ***Repairing***
 
 ---
 
@@ -275,7 +276,8 @@ Category Commands Description
 
 # 📜 License
 
-This project is licensed under the MIT License — see the [License](https://choosealicense.com/licenses/mit/) file for details.
+This project is licensed under the MIT License — see the [License](https://github.com/Hupyth/Discord-JS/blob/main/LICENSE) file for details.
+
 
 ---
 
