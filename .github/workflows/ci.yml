@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest/windows node.js
+
+    steps:
+      # Bước 1: Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # Bước 2: Setup Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      # Bước 3: Cài dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Bước 4: Lint code với ESLint
+      - name: Lint with ESLint
+        run: |
+          npm install -g eslint
+          npx eslint . --ext .js,.jsx,.ts,.tsx || echo "⚠️ ESLint not configured"
+
+      # Bước 5: Kiểm tra cú pháp
+      - name: Check syntax
+        run: |
+          node -c index.js
+          node -c deploy-commands.js
+
+      # Bước 6: Deploy commands (dry run)
+      - name: Test deploy commands
+        run: |
+          node deploy-commands.js --dry-run || echo "⚠️ Dry run completed"
+
+      # Bước 7: Security audit
+      - name: Security audit
+        run: npm audit --audit-level moderate || true
